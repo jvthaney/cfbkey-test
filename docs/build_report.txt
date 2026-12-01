@@ -1,4 +1,4 @@
-Built 240 species page(s) of 240, 217 key step page(s), 6 Groups page(s), 5 anatomy page(s), 25 supplementary page(s), 27 content page(s) and 0 forwarding page(s); 983 HTML pages in /Users/jessicatrout-haney/Documents/Zooplankton Key/docs
+Built 240 species page(s) of 240, 217 key step page(s), 6 Groups page(s), 5 anatomy page(s), 25 supplementary page(s), 27 content page(s) and 521 forwarding page(s); 983 HTML pages in /Users/jessicatrout-haney/Documents/Zooplankton Key/docs
 Supplementary pages in the workbook: 43
 
 site wording read from the workbook's 'settings' sheet: 1
@@ -142,39 +142,16 @@ Groups entries whose destination does not exist (check goes_to, or convert the p
     genera: Class Ostracoda
 the Anatomy index page is now generated from the workbook (content/anatomy.md is no longer used): 1
     anatomy.md
-old addresses skipped: a real page already uses that address: 521
-    Start.html
-    html/Organisms/CCladocera/FBosminidae/GBosmina/Bosmina_longirostris/bosminalongirostris.html
-    html/Organisms/CCladocera/FBosminidae/GBosmina/Bosmina_longirostris/bosminalongirostris_figure1.html
-    html/Organisms/CCladocera/FBosminidae/GBosminopsis/Bosminopsis_deitersi/bosminopsisdeitersi.html
-    html/Organisms/CCladocera/FBosminidae/GEubosmina/Eubosmina_coregoni/eubosminacoregoni.html
-    ... and 516 more
 old addresses that differ only in capitalisation (only one can be kept): 2
     html/Organisms/PRotifera/copepoddissection.html / html/organisms/protifera/copepoddissection.html
     Start.html / start.html
 forwarding pages written at old addresses: 1
-    0 page(s)
+    521 page(s)
 taxonomy spellings replaced from the taxonomy sheet: 1
     1 rule(s) in use
 
-Page checks: 25 problem(s)
+Page checks: 9 problem(s)
     copepoddissection/index.html: 3 image(s) with empty alt
-    html/idpages/alona.html: broken local link/file -> ../../alona/index.html
-    html/idpages/alona.html: broken local link/file -> ../../alona/index.html
-    html/idpages/alonella_disparalona.html: broken local link/file -> ../../alonella-disparalona/index.html
-    html/idpages/alonella_disparalona.html: broken local link/file -> ../../alonella-disparalona/index.html
-    html/idpages/ccopepodafemale.html: broken local link/file -> ../../ccopepodafemale/index.html
-    html/idpages/ccopepodafemale.html: broken local link/file -> ../../ccopepodafemale/index.html
-    html/idpages/ccopepodamolt.html: broken local link/file -> ../../ccopepodamolt/index.html
-    html/idpages/ccopepodamolt.html: broken local link/file -> ../../ccopepodamolt/index.html
-    html/idpages/chydoridae.html: broken local link/file -> ../../chydoridae/index.html
-    html/idpages/chydoridae.html: broken local link/file -> ../../chydoridae/index.html
-    html/idpages/chydoridae_onebasal.html: broken local link/file -> ../../chydoridae-onebasal/index.html
-    html/idpages/chydoridae_onebasal.html: broken local link/file -> ../../chydoridae-onebasal/index.html
-    html/idpages/macrothricidae.html: broken local link/file -> ../../macrothricidae/index.html
-    html/idpages/macrothricidae.html: broken local link/file -> ../../macrothricidae/index.html
-    html/idpages/moinahutchinsoni.html: broken local link/file -> ../../moinahutchinsoni/index.html
-    html/idpages/moinahutchinsoni.html: broken local link/file -> ../../moinahutchinsoni/index.html
     instructions/index.html: 2 image(s) with empty alt
     key/id/ccopepodafemale/index.html: 1 image(s) with empty alt
     key/id/ccopepodamolt/index.html: 1 image(s) with empty alt
