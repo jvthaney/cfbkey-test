@@ -11,6 +11,16 @@
 # Anything typed after the script name (--limit, --only, --content ...) is passed
 # on to build_site.py.
 #
+# --clean empties docs/ before building, so the site depends only on the workbook and
+# content and never on what an earlier build left behind. Without it a page written
+# months ago survives for ever, even when the build would no longer produce it: that is
+# how forwarding pages for the identification pages sat at html/idpages/ pointing at
+# addresses that no longer existed. CNAME and .nojekyll are kept. The clean runs only
+# after the workbook has opened, so a broken workbook cannot wipe the site, and it
+# refuses to run at all when cfbkey_local is not attached, because the pictures live
+# only in docs/ in that case. To see what it would remove, run:
+#     bash Code/rebuild.sh --clean-dry-run
+#
 # --redirects leaves a small forwarding page at every OLD web address (the
 # html/Organisms/... and html/choices/... paths), so citations and bookmarks from the
 # old site still work. Keep it on.
@@ -43,5 +53,6 @@ fi
   --old-site "$ZK/cfbkey_local" \
   --content "$ZK/content" \
   --out "$ZK/docs" \
+  --clean \
   --redirects \
   --noindex "$@" && open "$ZK/docs/index.html"

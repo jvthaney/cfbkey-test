@@ -1101,6 +1101,41 @@ def check_site(out: Path):
     return n_pages, problems
 
 
+
+# Files in the output folder that this script does not generate and must not delete.
+# A custom domain lives in CNAME; .nojekyll stops GitHub Pages from reprocessing the
+# pages; anything else listed here is kept by hand.
+KEEP_IN_OUTPUT = {"CNAME", ".nojekyll", ".git", ".gitignore", "robots.txt", "favicon.ico"}
+
+
+def clean_output(out: Path, dry_run: bool = False):
+    """Empty the output folder before building.
+
+    Without this a page written by an earlier run survives for ever, even when the
+    current build would never produce it. That is how forwarding pages for the
+    identification pages came to sit at html/idpages/ for weeks pointing at addresses
+    that no longer existed: the build had stopped managing those paths, so it never
+    rewrote them, and nothing ever deleted them. A build that can be influenced by its
+    own leftovers is not reproducible.
+    """
+    if not out.exists():
+        return 0, []
+    removed, listed = 0, []
+    for item in sorted(out.iterdir()):
+        if item.name in KEEP_IN_OUTPUT:
+            continue
+        n = 1 if item.is_file() else sum(1 for f in item.rglob("*") if f.is_file())
+        listed.append(f"{item.name} ({n} file(s))")
+        removed += n
+        if dry_run:
+            continue
+        if item.is_dir():
+            shutil.rmtree(item)
+        else:
+            item.unlink()
+    return removed, listed
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--workbook", required=True)
@@ -1109,6 +1144,12 @@ def main():
     ap.add_argument("--only", default="")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--content", default="")
+    ap.add_argument("--clean", action="store_true",
+                    help="empty the output folder first, so the site depends only on the "
+                         "workbook and content and never on an earlier build's leftovers. "
+                         f"Keeps: {', '.join(sorted(KEEP_IN_OUTPUT))}")
+    ap.add_argument("--clean-dry-run", action="store_true",
+                    help="list what --clean would remove, and remove nothing")
     ap.add_argument("--redirects", action="store_true",
                     help="leave a forwarding page at every old web address, so citations and "
                          "bookmarks from the old site keep working")
@@ -1125,6 +1166,22 @@ def main():
               f"      without it; everything else works normally.")
     src = out.parent / "site_src"
 
+    # Cleaning is only safe when the pictures can be copied in again. Without the old
+    # site they exist ONLY in the output folder, so emptying it would destroy them with
+    # no way back.
+    if (a.clean or a.clean_dry_run) and not old.is_dir():
+        sys.exit(f"ERROR: --clean needs the old site, and {old} is not on this computer.\n"
+                 f"       Without it the pictures exist only in {out.name}/, so emptying that\n"
+                 f"       folder would delete them for good. Build without --clean, or attach\n"
+                 f"       the drive holding the old site.")
+    if a.clean_dry_run:
+        n, listed = clean_output(out, dry_run=True)
+        print(f"--clean would remove {n} file(s) from {out}")
+        for line in listed:
+            print(f"    {line}")
+        print(f"  kept: {', '.join(sorted(KEEP_IN_OUTPUT))}")
+        return
+
     if a.init:
         for name, text in TEMPLATES.items():
             f = src / "templates" / name
@@ -1140,6 +1197,13 @@ def main():
         autoescape=select_autoescape(["html"]), trim_blocks=True, lstrip_blocks=True)
 
     wb = load_workbook(a.workbook, data_only=True, read_only=True)
+
+    # Only now, with the workbook open, is it safe to empty the output folder. Cleaning
+    # any earlier would mean a missing or broken workbook wiped the published site and
+    # replaced it with nothing.
+    if a.clean:
+        n, _ = clean_output(out)
+        print(f"Cleaned {out}: {n} file(s) removed before building")
     # the wording everyone sees: the workbook's "settings" sheet wins; content/settings.md
     # is the fallback for workbooks that do not have the sheet yet
     SETTING_KEYS = ("title", "cite_label", "citation", "copyright", "privacy")
