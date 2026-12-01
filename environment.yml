@@ -1,0 +1,11 @@
+name: video
+channels:
+  - conda-forge
+dependencies:
+  - ffmpeg
+  - internetarchive
+  - beautifulsoup4
+  - lxml
+  - openpyxl
+  - jinja2
+  - markdown
